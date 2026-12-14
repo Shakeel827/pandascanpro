@@ -1,13 +1,13 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import { Routes, Route } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
-import Home from './pages/Home'
-import Login from './pages/Login'
-import SignUp from './pages/SignUp'
-import Dashboard from './pages/Dashboard'
-import Scanner from './pages/Scanner'
-import Reports from './pages/Reports'
+const Home = lazy(() => import('./pages/Home'))
+const Login = lazy(() => import('./pages/Login'))
+const SignUp = lazy(() => import('./pages/SignUp'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Scanner = lazy(() => import('./pages/Scanner'))
+const Reports = lazy(() => import('./pages/Reports'))
 import ParticleBackground from './components/ParticleBackground'
 
 function App() {
@@ -17,6 +17,7 @@ function App() {
       <Navbar />
       
       <AnimatePresence mode="wait">
+        <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center text-white" role="status">Loading page...</div>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
@@ -25,6 +26,7 @@ function App() {
           <Route path="/scanner" element={<Scanner />} />
           <Route path="/reports" element={<Reports />} />
         </Routes>
+        </Suspense>
       </AnimatePresence>
     </div>
   )
